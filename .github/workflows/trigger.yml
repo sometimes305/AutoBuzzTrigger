@@ -1,0 +1,19 @@
+﻿name: AutoBuzz Trigger
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: autobuzz-trigger
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch private AutoBuzz workflow
+        env:
+          GH_TOKEN: ${{ secrets.AUTOBUZZ_PAT }}
+        run: gh workflow run autobuzz-scheduled.yml --repo sometimes305/AutoBuzz --ref main
